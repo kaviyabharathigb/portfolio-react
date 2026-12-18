@@ -1,13 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 5%;
+    --background: 225 33% 98%;
+    --foreground: 226 38% 11%;
 
     --card: 0 0% 100%;
     --card-foreground: 0 0% 5%;
@@ -15,8 +13,8 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 5%;
 
-    --primary: 37 100% 55%;           /* Warm yellow-orange */
-    --primary-foreground: 0 0% 5%;    /* Dark text on yellow */
+    --primary: 229 82% 52%;
+    --primary-foreground: 0 0% 100%;
 
     --secondary: 0 0% 96%;
     --secondary-foreground: 0 0% 5%;
@@ -24,28 +22,28 @@
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 45%;
 
-    --accent: 37 100% 55%;
-    --accent-foreground: 0 0% 5%;
+    --accent: 229 82% 52%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 92%;
     --input: 0 0% 92%;
-    --ring: 37 100% 55%;
+    --ring: 229 82% 52%;
 
-    --radius: 2rem;
+    --radius: 1rem;
 
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 0 0% 5%;
-    --sidebar-primary: 37 100% 55%;
+    --sidebar-primary: 229 82% 52%;
     --sidebar-primary-foreground: 0 0% 5%;
     --sidebar-accent: 0 0% 96%;
     --sidebar-accent-foreground: 0 0% 5%;
     --sidebar-border: 0 0% 92%;
-    --sidebar-ring: 37 100% 55%;
+    --sidebar-ring: 229 82% 52%;
 
-    --shadow-glow: 0 0 40px -8px hsl(37 100% 55% / 0.3);
+    --shadow-glow: 0 0 40px -8px hsl(229 82% 52% / 0.3);
     --shadow-card: 0 8px 30px -4px hsl(0 0% 0% / 0.05);
   }
 
@@ -64,156 +62,10 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased selection:bg-primary selection:text-primary-foreground;
-  }
-}
-
-@layer utilities {
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
-  }
-
-  .glass-effect {
-    @apply bg-white border border-border;
-    border-radius: var(--radius);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .glass-effect:hover {
-    @apply shadow-xl border-foreground/10;
-    transform: translateY(-2px);
-  }
-
-  .glow {
-    box-shadow: var(--shadow-glow);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .glow:hover {
-    box-shadow: 0 0 60px -4px hsl(37 100% 55% / 0.5);
-  }
-
-  .card-shadow {
-    box-shadow: var(--shadow-card);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-  }
-
-  .card-shadow:hover {
-    box-shadow: 0 16px 40px -8px hsl(0 0% 0% / 0.1);
-  }
-
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-foreground;
-  }
-
-  .fancy-border {
-    position: relative;
-    border: 2px solid transparent;
-  }
-
-  .animate-float {
-    animation: float 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  }
-
-  .animate-fade-up {
-    animation: fadeUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  .animate-slide-in {
-    animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  .animate-pulse-soft {
-    animation: pulseSoft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
-  .animate-shimmer {
-    animation: shimmer 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
-  .animate-glow-pulse {
-    animation: glowPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
-  .animate-border-flow {
-    animation: borderFlow 3s linear infinite;
-  }
-}
-
-@keyframes borderFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes glowPulse {
-  0%, 100% {
-    filter: drop-shadow(0 0 5px hsl(174 100% 40% / 0.3));
-  }
-  50% {
-    filter: drop-shadow(0 0 15px hsl(174 100% 40% / 0.5));
-  }
-}
-
-@keyframes float {
-  0%, 100% { 
-    transform: translateY(0) translateZ(0);
-  }
-  50% { 
-    transform: translateY(-12px) translateZ(0);
-  }
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px) translateZ(0);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) translateZ(0);
-  }
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(-20px) translateZ(0);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0) translateZ(0);
-  }
-}
-
-@keyframes pulseSoft {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
   }
 }

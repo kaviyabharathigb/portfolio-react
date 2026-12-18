@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
 type Project = {
   id: string;
@@ -102,88 +103,35 @@ const projects: Project[] = [
   },
 ];
 
-const Projects = () => {
+const featured = projects.filter(p => ["11", "02", "10"].includes(p.id)).reverse();
+const archive = projects.filter(p => !featured.includes(p));
+
+function Work({ project }: { project: Project }) {
   return (
-    <section id="projects" className="relative w-full py-32 px-6 bg-background">
-      <div className="max-w-[1400px] mx-auto w-full">
-
-        {/* Section Header */}
-        <motion.div
-          className="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <div>
-            <h2 className="font-sans text-4xl md:text-6xl font-black tracking-tighter uppercase mb-4">
-              what i've built
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-xl">
-              A curated selection of technical work across enterprise, AI, and ecommerce platforms.
-            </p>
-          </div>
-          <p className="text-muted-foreground font-bold text-lg">{projects.length} projects</p>
-        </motion.div>
-
-        {/* Projects Grid: Two Column Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((project, idx) => (
-            <motion.div
-              key={idx}
-              className="group relative p-8 rounded-3xl border border-border bg-background hover:bg-foreground hover:text-background transition-all duration-500 overflow-hidden cursor-pointer"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
-              viewport={{ once: true }}
-            >
-              {/* Number badge */}
-              <span className="absolute top-6 right-6 text-6xl font-black opacity-5 group-hover:opacity-10 transition-opacity select-none">
-                {project.id}
-              </span>
-
-              {/* Header */}
-              <div className="mb-6">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-primary group-hover:text-primary mb-3">
-                  {project.subtitle} · {project.duration}
-                </p>
-                <h3 className="text-2xl md:text-3xl font-black tracking-tight leading-tight">
-                  {project.title}
-                </h3>
-              </div>
-
-              {/* Description */}
-              <p className="text-sm md:text-base opacity-70 group-hover:opacity-90 leading-relaxed mb-8 font-medium">
-                {project.description}
-              </p>
-
-              {/* Tech Tags */}
-              <div className="flex flex-wrap gap-2">
-                {project.tech.map((tech, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="px-3 py-1 text-xs font-bold uppercase tracking-widest rounded-full border border-current/20 opacity-60 group-hover:opacity-100 group-hover:border-primary group-hover:text-primary transition-all"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              {project.sourceUrl && (
-                <a
-                  href={project.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex font-bold text-primary hover:underline"
-                >
-                  View source on GitHub
-                </a>
-              )}
-            </motion.div>
-          ))}
-        </div>
+    <motion.article className="work" initial={useReducedMotion() ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: "easeOut" }}>
+      <div>
+        <p className="eyebrow">{project.subtitle}</p>
+        <h3>{project.title}</h3>
+        <small>{project.duration}</small>
       </div>
+      <div>
+        <p>{project.description}</p>
+        <ul className="flex flex-wrap gap-2 mt-5">{project.tech.map(t => <li key={t}>{t}</li>)}</ul>
+        {project.sourceUrl && <a className="inline-flex items-center gap-2 mt-6 font-semibold text-primary" href={project.sourceUrl}>View on GitHub <ArrowUpRight size={17}/></a>}
+      </div>
+    </motion.article>
+  );
+}
+
+export default function Projects() {
+  return (
+    <section id="projects" className="frame">
+      <h2>Selected work<span>.</span></h2>
+      {featured.map(project => <Work key={project.id} project={project}/>)}
+      <details>
+        <summary className="cursor-pointer py-6 font-semibold text-primary">More projects ({archive.length})</summary>
+        {archive.map(project => <Work key={project.id} project={project}/>)}
+      </details>
     </section>
   );
-};
-
-export default Projects;
+}

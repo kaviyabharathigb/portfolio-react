@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs><linearGradient id="a" x2="1" y2=".8"><stop stop-color="#222"/><stop offset=".45" stop-color="#00574c"/><stop offset=".6" stop-color="#32e2cc"/><stop offset="1" stop-color="#032521"/></linearGradient><pattern id="k" width="26" height="16" patternUnits="userSpaceOnUse"><rect width="24" height="14" rx="2" fill="#161616"/></pattern></defs>
+<g transform="translate(45 139) skewY(-6)"><rect width="400" height="264" rx="10" fill="#111" stroke="#aaa" stroke-width="3"/><rect x="10" y="10" width="380" height="242" fill="url(#a)"/><text x="200" y="155" text-anchor="middle" font-size="72" fill="white">KB</text>
+<g transform="translate(0 264) skewX(40) scale(1 .54)"><rect width="400" height="208" rx="8" fill="#aea59d"/><rect x="18" y="16" width="364" height="96" fill="url(#k)"/><rect x="136" y="124" width="128" height="73" rx="4" stroke="#555" fill="none"/></g></g></svg>
