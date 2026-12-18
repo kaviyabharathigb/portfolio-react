@@ -668,7 +668,7 @@ body {
   margin-top: 9vw;
   padding-top: 26px;
 }
-@media (min-width: 961px) and (min-height: 650px) {
+@media (min-width: 961px) and (min-height: 540px) {
   .folio:not(.still) .stage {
     height: 100svh;
     display: flex;
@@ -879,6 +879,9 @@ body {
   }
 }
 @media (min-width: 961px) and (max-height: 740px) {
+  .folio:not(.still) .stage {
+    padding-block: 5vh;
+  }
   .folio:not(.still) .visual {
     width: min(100%, 82vh);
   }

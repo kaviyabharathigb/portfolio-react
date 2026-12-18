@@ -81,25 +81,47 @@ export default function Work({ still }: { still: boolean }) {
     if (still) return;
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
-    media.add("(min-width: 961px) and (min-height: 650px)", () => {
-      const distance = () =>
-        track.current!.scrollWidth - track.current!.clientWidth;
-      const tween = gsap.to(track.current, {
-        x: () => -distance(),
+    media.add("(min-width: 961px) and (min-height: 540px)", () => {
+      const rail = track.current!;
+      rail.scrollLeft = 0;
+      const last = featured.length - 1;
+      let settle: number;
+      const slide = gsap.to(rail, {
+        xPercent: -100 * last,
         ease: "none",
         scrollTrigger: {
           trigger: stage.current,
           pin: true,
           start: "top top",
-          end: () => "+=" + distance(),
-          scrub: 0.45,
+          end: () => "+=" + rail.clientWidth * last,
+          scrub: true,
           invalidateOnRefresh: true,
-          onUpdate: (self) =>
-            setPage(Math.round(self.progress * (featured.length - 1))),
+          onUpdate: (self) => {
+            const position = self.progress * last;
+            const nearest = Math.round(position);
+            setPage(nearest);
+            window.clearTimeout(settle);
+            // Use the page's Lenis instance for settling, so native scroll and
+            // GSAP never write competing positions during a wheel gesture.
+            if (
+              !self.isActive ||
+              Math.abs(position - nearest) * rail.clientWidth < 3
+            )
+              return;
+            const target =
+              self.direction > 0 ? Math.ceil(position) : Math.floor(position);
+            settle = window.setTimeout(() => {
+              if (!self.isActive || document.querySelector("dialog[open]"))
+                return;
+              const detail = self.start + target * rail.clientWidth;
+              window.dispatchEvent(new CustomEvent("folio-scroll", { detail }));
+            }, 140);
+          },
         },
       });
-      pin.current = tween.scrollTrigger;
+      pin.current = slide.scrollTrigger;
       return () => {
+        window.clearTimeout(settle);
         pin.current = undefined;
         setPage(0);
       };
@@ -113,16 +135,28 @@ export default function Work({ still }: { still: boolean }) {
         target.start +
         ((target.end - target.start) * i) / (featured.length - 1);
       window.dispatchEvent(new CustomEvent("folio-scroll", { detail: top }));
-    } else
-      track.current?.children[i]?.scrollIntoView({
-        block: "nearest",
-        inline: "start",
+    } else {
+      const rail = track.current!;
+      rail.scrollTo({
+        left: i * rail.clientWidth,
         behavior: still ? "instant" : "smooth",
       });
+    }
   }
   return (
     <section id="work">
-      <div className="stage" ref={stage}>
+      <div
+        className="stage"
+        ref={stage}
+        role="region"
+        aria-label="Featured projects"
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          const next = page + (e.key === "ArrowRight" ? 1 : -1);
+          if (next >= 0 && next < featured.length) go(next);
+        }}
+      >
         <div className="workTop">
           <div>
             <span className="caption label">What I’ve done</span>
