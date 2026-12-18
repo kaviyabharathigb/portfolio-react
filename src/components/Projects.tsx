@@ -1,13 +1,23 @@
 import { motion } from "framer-motion";
 
-const projects = [
+type Project = {
+  id: string;
+  title: string;
+  subtitle: string;
+  duration: string;
+  tech: string[];
+  description: string;
+  sourceUrl?: string;
+};
+
+const projects: Project[] = [
   {
     id: "01",
     title: "Twellr – Admin Portal",
     subtitle: "Centralized Management System",
     duration: "Ongoing",
     tech: ["Django", "NestJS", "Next.js", "PostgreSQL"],
-    description: "Spearheading the core Admin Portals for centralized product, service, and vendor management. Architected dedicated microservices and a robust API Gateway.",
+    description: "Architected Django microservices and a NestJS API Gateway for centralized product, service, and vendor administration.",
   },
   {
     id: "02",
@@ -15,7 +25,7 @@ const projects = [
     subtitle: "Beauty & Wellness Platform (UAE)",
     duration: "2 months",
     tech: ["Next.js", "Flask", "PostgreSQL", "Strapi CMS"],
-    description: "Scalable beauty marketplace supporting B2C ecommerce, dynamic service bookings, and AI-driven user consultations. Designed Skin and Hair Analysis APIs.",
+    description: "Built an AI-powered beauty and wellness marketplace with service bookings, shopping carts, multilingual content, transactions, and skin and hair analysis APIs.",
   },
   {
     id: "03",
@@ -23,7 +33,7 @@ const projects = [
     subtitle: "Enterprise B2B Ecommerce",
     duration: "2 months",
     tech: ["Django", "NestJS", "Next.js", "AWS Cognito"],
-    description: "Comprehensive B2B enterprise platform for bulk product orders and corporate service management. Streamlined vendor onboarding workflows by 40%.",
+    description: "Implemented backend services for bulk purchases, wholesale catalogs, corporate service management, and role-based access control.",
   },
   {
     id: "04",
@@ -31,7 +41,7 @@ const projects = [
     subtitle: "AI Document Redaction Platform",
     duration: "2 months",
     tech: ["Spring Boot", "Nuxt 3", "Vue 3", "PostgreSQL"],
-    description: "Enterprise-grade document redaction platform utilizing AI to identify and mask Personally Identifiable Information (PII) with 95%+ accuracy.",
+    description: "Implemented AI-assisted PII identification and document masking, secured with Keycloak SSO and granular access permissions.",
   },
   {
     id: "05",
@@ -39,7 +49,7 @@ const projects = [
     subtitle: "E-commerce Website",
     duration: "5 months",
     tech: ["Django", "Node.js", "PostgreSQL", "Strapi CMS"],
-    description: "Scalable backend services for a SaaS-based ecommerce platform. Integrated Strapi CMS and automated marketing pipelines via Mailchimp and PDF generation.",
+    description: "Built product catalog, purchase, and transaction services; integrated Strapi, Mailchimp, and PDF invoice generation.",
   },
   {
     id: "06",
@@ -47,7 +57,7 @@ const projects = [
     subtitle: "HR Recruitment Automation",
     duration: "4 months",
     tech: ["React.js", "Oracle APEX", "PL/SQL", "Gemini AI"],
-    description: "Enterprise recruitment platform integrated with Gemini AI for automated resume parsing and intelligent candidate-job matching algorithms.",
+    description: "Integrated Generative AI for candidate skill, experience, and certification extraction; enhanced recruiter dashboards and hiring reports.",
   },
   {
     id: "07",
@@ -55,7 +65,7 @@ const projects = [
     subtitle: "Supply Chain Platform",
     duration: "1.5 years",
     tech: ["Angular 14", "Node.js", "Express.js", "MySQL"],
-    description: "Centralized B2B supplier portal improving supply chain visibility. Optimized complex MySQL database schemas for high-volume transactions.",
+    description: "Implemented a B2B supplier portal with JWT authentication, inventory tracking, and supply chain visibility.",
   },
   {
     id: "08",
@@ -63,7 +73,7 @@ const projects = [
     subtitle: "AI Product Platform",
     duration: "8 months",
     tech: ["Electron.js", "Python", "SQLite"],
-    description: "Led critical version upgrades for a desktop-based AI platform. Resolved memory leaks and optimized Python backend services.",
+    description: "Upgraded the desktop framework and improved local data management across operating systems.",
   },
   {
     id: "09",
@@ -71,7 +81,7 @@ const projects = [
     subtitle: "Corporate Website",
     duration: "2 months",
     tech: ["WordPress", "PHP", "HTML", "CSS"],
-    description: "Engineered 85% of the corporate website architecture, seamlessly integrating custom PHP functionality. Optimized frontend performance and Core Web Vitals.",
+    description: "Worked on website caching, Core Web Vitals, content accessibility, and search engine visibility.",
   },
   {
     id: "10",
@@ -79,7 +89,16 @@ const projects = [
     subtitle: "AgriTech Dashboard",
     duration: "1.2 years",
     tech: ["Angular", "Python (Django)", "MySQL"],
-    description: "Built data-intensive Angular UI dashboards to visualize real-time IoT crop analytics. Engineered reliable Django backend services for high-throughput data streams.",
+    description: "Delivered real-time IoT dashboards and optimized database queries for agricultural sensor analytics.",
+  },
+  {
+    id: "11",
+    title: "KAIRA",
+    subtitle: "Independent Product · AI Operations Copilot",
+    duration: "Independent",
+    tech: ["React", "FastAPI", "Gemini API", "PostgreSQL", "Chroma", "pgvector", "FastMCP", "Docker"],
+    description: "Independently built an AI operations assistant with RAG document search and source citations, bounded MCP-powered incident investigation, and human-approved support workflows.",
+    sourceUrl: "https://github.com/kaviyabharathigb/Enterprise-ai-assistant",
   },
 ];
 
@@ -149,6 +168,16 @@ const Projects = () => {
                   </span>
                 ))}
               </div>
+              {project.sourceUrl && (
+                <a
+                  href={project.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex font-bold text-primary hover:underline"
+                >
+                  View source on GitHub
+                </a>
+              )}
             </motion.div>
           ))}
         </div>

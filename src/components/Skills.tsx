@@ -1,18 +1,19 @@
 import { motion } from "framer-motion";
 
 const row1 = [
-  "Python", "JavaScript", "TypeScript", "Core Java", "SQL", 
-  "React.js", "Next.js", "Angular", "HTML5", "CSS3", "Bootstrap"
+  "Python", "JavaScript", "TypeScript", "SQL", "React.js", "Next.js",
+  "Angular", "Vue.js", "Nuxt 3", "Vite", "HTML5", "CSS3"
 ];
 
 const row2 = [
-  "Django", "Flask", "Node.js", "NestJS", "Express.js", 
-  "Spring Boot", "PostgreSQL", "MySQL", "SQLite", "Oracle PL/SQL", "REST APIs"
+  "Django", "FastAPI", "Node.js", "NestJS", "Express.js", "Flask",
+  "REST APIs", "Microservices", "PostgreSQL", "MySQL", "MongoDB", "SQLite"
 ];
 
 const row3 = [
-  "Microservices", "API Gateway", "AWS Cognito", "Docker", "Git", 
-  "Strapi CMS", "WordPress", "Gemini AI", "OpenAI", "Claude AI", "GitHub Copilot", "Cursor"
+  "Chroma", "pgvector", "RAG", "Embeddings", "Semantic Search", "Gemini API",
+  "AI Agents", "MCP", "FastMCP", "AWS Cognito", "Docker", "Docker Compose",
+  "Git", "Bitbucket", "GitHub Copilot", "Claude", "Codex", "Cursor", "Antigravity"
 ];
 
 // Helper component for an infinitely scrolling row

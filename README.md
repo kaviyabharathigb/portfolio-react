@@ -36,4 +36,4 @@ npm run lint
 
 - `src/components/` — portfolio sections and reusable UI components
 - `src/pages/` — page composition and routes
-- `public/resume/` — downloadable resume files
+- `public/resume/` — downloadable latest resume

@@ -5,15 +5,16 @@ const experiences = [
   {
     title: "Full Stack Developer",
     company: "iAgami Technologies Pvt Ltd",
-    period: "Apr 2024 – Present",
-    duration: "Present",
-    tech: ["Django", "Node.js", "Next.js", "PostgreSQL", "Gemini AI", "AWS Cognito", "WordPress"],
+    period: "Apr 2024 – Dec 2026",
+    duration: "2 years 8 months",
+    tech: ["Python", "Django", "Node.js", "NestJS", "Next.js", "Gemini AI", "AWS Cognito", "FastMCP", "WordPress"],
     highlights: [
-      "Architected scalable ecommerce, SaaS, and AI-powered web applications using Django, Node.js, Next.js, and PostgreSQL.",
-      "Designed secure REST APIs and microservices for complex business workflows.",
-      "Integrated Gemini AI to automate resume parsing, reducing manual screening time by 35%.",
-      "Automated critical business processes, including invoice generation and Mailchimp integrations.",
-      "Built 85% of the corporate website architecture using WordPress and custom PHP."
+      "Built full-stack solutions for ecommerce, recruitment, wellness, and enterprise applications using REST APIs and microservices.",
+      "Integrated Gemini AI for resume parsing, candidate skill extraction, and candidate-job matching.",
+      "Configured AWS Cognito authentication and social login for secure user access.",
+      "Automated invoice generation and email marketing; enhanced vendor onboarding and wholesale catalog administration.",
+      "Contributed to the corporate website using WordPress, PHP, HTML, and CSS.",
+      "Prototyped a Python/FastMCP server-client connecting AI applications with internal APIs."
     ],
     color: "bg-primary text-primary-foreground",
   },
@@ -21,14 +22,15 @@ const experiences = [
     title: "Junior Full Stack Developer",
     company: "B-Sec Technologies Pvt Ltd",
     period: "Jan 2022 – Apr 2024",
-    duration: "2.3 years",
-    tech: ["Angular", "Django", "Python", "Electron.js", "MySQL"],
+    duration: "2 years 3 months",
+    tech: ["Angular", "Django", "Python", "Electron.js", "MySQL", "Bitbucket"],
     highlights: [
-      "Developed enterprise-grade SPAs using Angular for complex data analytics.",
-      "Built high-performance Django REST APIs for data processing and real-time dashboards.",
-      "Engineered data visualization modules for HarvestEye, processing real-time sensor analytics.",
-      "Spearheaded the modernization of the SurfaceAI desktop platform using Electron.js.",
-      "Optimized backend queries, achieving a 50% improvement in response times."
+      "Created reusable Angular components and Django REST APIs for enterprise analytics, system monitoring, and automated reporting.",
+      "Optimized database queries and legacy application logic to improve response times and backend performance.",
+      "Upgraded Electron.js desktop applications and resolved cross-platform stability issues.",
+      "Improved purchase fulfillment workflows through supplier collaboration and inventory management.",
+      "Diagnosed Python memory leaks and optimized backend service execution.",
+      "Mentored 3+ developers, conducted Bitbucket code reviews, and collaborated with QA on production releases."
     ],
     color: "bg-foreground text-background",
   },

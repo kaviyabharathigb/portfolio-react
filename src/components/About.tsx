@@ -2,10 +2,10 @@ import { Code2, Users, Zap, Globe } from "lucide-react";
 import { motion } from "framer-motion";
 
 const stats = [
-  { icon: Code2, value: "4+", label: "Years Experience" },
-  { icon: Users, value: "3", label: "Devs Mentored" },
-  { icon: Zap, value: "80%", label: "App Performance" },
-  { icon: Globe, value: "10", label: "Major Projects" },
+  { icon: Code2, value: "5", label: "Years Experience" },
+  { icon: Users, value: "3+", label: "Developers Mentored" },
+  { icon: Zap, value: "1", label: "Independent AI Product" },
+  { icon: Globe, value: "11", label: "Selected Projects" },
 ];
 
 const About = () => {
@@ -40,20 +40,20 @@ const About = () => {
             viewport={{ once: true }}
           >
             <p className="text-2xl md:text-3xl font-medium leading-relaxed tracking-tight">
-              Results-driven Full Stack Developer with 4+ years of experience building scalable SaaS, enterprise, and
-              AI-powered web applications. Background in Physics provides analytical rigor in system design and problem-solving.
+              Full Stack Developer with 5 years of experience, including 4 years of hands-on Python and Django development.
+              I build SaaS, enterprise, e-commerce, and AI-powered applications.
             </p>
             <p className="text-background/70 text-lg leading-relaxed">
-              Technical expertise spans <span className="text-primary font-bold">Python (Django)</span>, 
-              <span className="text-primary font-bold"> Node.js (NestJS)</span>, 
-              <span className="text-primary font-bold"> React/Next.js</span>, 
-              <span className="text-primary font-bold"> Angular</span>, and 
-              <span className="text-primary font-bold"> PostgreSQL</span>. 
-              Skilled in microservices architecture, REST API development, cloud deployment (AWS, Docker), and integrating Generative AI workflows.
+              Technical expertise spans <span className="text-primary font-bold">Python (Django, FastAPI)</span>,
+              <span className="text-primary font-bold"> Node.js (NestJS)</span>,
+              <span className="text-primary font-bold"> React/Next.js</span>,
+              <span className="text-primary font-bold"> Angular</span>, and
+              <span className="text-primary font-bold"> PostgreSQL</span>. I work across REST APIs, microservices,
+              authentication, and third-party integrations.
             </p>
             <p className="text-background/70 text-lg leading-relaxed">
-              Experience spans SaaS, ecommerce, AI products, and AgriTech platforms. Specialized in building secure software solutions, 
-              backend optimization, and delivering high-performance applications in Agile environments.
+              I independently built <span className="text-primary font-bold">KAIRA</span>, an AI Operations Copilot
+              featuring RAG document search, MCP-powered workflows, and human approval steps.
             </p>
           </motion.div>
 

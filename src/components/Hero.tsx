@@ -19,7 +19,7 @@ const Hero = () => {
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-secondary/30 text-sm font-bold uppercase mb-6">
             <Sparkles className="w-4 h-4 text-primary" />
-            <span>Full Stack Developer</span>
+            <span>Full Stack Developer · Python · Applied AI</span>
           </div>
 
           <h1 className="font-sans text-5xl md:text-7xl lg:text-8xl leading-[1.1] font-black tracking-tighter text-foreground mb-6">
@@ -27,7 +27,7 @@ const Hero = () => {
           </h1>
 
           <p className="text-muted-foreground text-lg md:text-xl max-w-lg mb-10 leading-relaxed">
-            I craft scalable enterprise applications, integrate Generative AI, and build seamless user experiences that bridge logic and creativity.
+            Full Stack Developer with 5 years of experience, including 4 years with Python and Django. I build SaaS, enterprise, e-commerce, and AI-powered applications, including KAIRA, my independent AI Operations Copilot.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
@@ -38,7 +38,7 @@ const Hero = () => {
               View Work <ArrowRight className="w-4 h-4" />
             </a>
             <a
-              href="/resume/kaviyabharathi_balaji.pdf"
+              href="/resume/Kaviya_Bharathi_Balaji_B.pdf"
               download
               className="px-6 py-3 bg-secondary/30 text-foreground border border-border rounded-full font-bold hover:bg-secondary transition-colors flex items-center gap-2"
             >
